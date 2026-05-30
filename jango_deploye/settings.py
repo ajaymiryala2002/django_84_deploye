@@ -82,16 +82,47 @@ WSGI_APPLICATION = 'jango_deploye.wsgi.application'
 
 
 
-DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.mysql",
-        "NAME": "dbpdbc_86",
-        "USER": "root",
-        "PASSWORD": "Ajay@2002",
-        "HOST": "127.0.0.1",
-        "PORT": "3306",
+# DATABASES = {
+#     "default": {
+#         "ENGINE": "django.db.backends.mysql",
+#         "NAME": "dbpdbc_86",
+#         "USER": "root",
+#         "PASSWORD": "Ajay@2002",
+#         "HOST": "127.0.0.1",
+#         "PORT": "3306",
+#     }
+# }
+
+
+
+
+import os
+if os.environ.get("RENDER"):
+    # Production (Render + aiven MySQL)
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.mysql",
+            "NAME": os.environ.get("MYSQLDATABASE"),
+            "USER": os.environ.get("MYSQLUSER"),
+            "PASSWORD": os.environ.get("MYSQLPASSWORD"),
+            "HOST": os.environ.get("MYSQLHOST"),
+            "PORT": os.environ.get("MYSQLPORT", "3306"),
+        }
     }
-}
+
+else:
+    # Local development
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.mysql",
+            "NAME": "dbpdbc_86 ",
+            "USER": "root",
+            "PASSWORD": "Ajay@2002",
+            "HOST": "localhost",
+            "PORT": "3308",
+        }
+    }
+
 
 
 # Password validation
